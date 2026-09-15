@@ -53,7 +53,7 @@ plugins=(
   zsh-autosuggestions
   zsh-completions
   colored-man-pages
-  z
+  zoxide
   zsh-syntax-highlighting
   zsh-fzf-history-search
 )
@@ -78,7 +78,6 @@ fi
 zstyle :omz:plugins:ssh-agent quiet yes identities id_rsa-cnes
 
 source $ZSH/oh-my-zsh.sh
-source $HOME/.oh-my-zsh/plugins/z/z.plugin.zsh
 
 ##
 ## SHELL configuration
