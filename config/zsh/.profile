@@ -38,3 +38,5 @@ if [ -f "$HOME/.cargo/env" ]; then
 fi
 
 if [ -e /home/etienne/.nix-profile/etc/profile.d/nix.sh ]; then . /home/etienne/.nix-profile/etc/profile.d/nix.sh; fi # added by Nix installer
+
+. "$HOME/.local/bin/env"

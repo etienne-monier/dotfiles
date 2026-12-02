@@ -67,7 +67,7 @@ while [[ -n "${second[cpu$core]+set}" ]]; do
     color="#7dcfff"
   fi
 
-  gauge+="<span foreground='$color'>${levels[$level]}</span>"
+  gauge+="<span foreground='$color'>${levels[$level]}</span> "
   tooltip+="Cœur $((core + 1)) : ${usage}%\n"
   ((core++))
 done

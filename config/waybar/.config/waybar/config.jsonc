@@ -38,7 +38,8 @@
     "interval": 1,
     "locale": "fr_FR.UTF-8",
     "format": "󰥔  {:%Y-%m-%d %H:%M:%S}",
-    "tooltip-format": "<tt>{calendar}</tt>"
+    "on-click": "pkill -x waycal || $HOME/.local/bin/waycal --week-start monday",
+    "tooltip": false
   },
   "custom/cpu": {
     "exec": "$HOME/.config/waybar/cpu-gauges.sh",
