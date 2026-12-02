@@ -36,3 +36,5 @@ addpath "$HOME/.mybin"
 if [ -f "$HOME/.cargo/env" ]; then
     . "$HOME/.cargo/env"
 fi
+
+if [ -e /home/etienne/.nix-profile/etc/profile.d/nix.sh ]; then . /home/etienne/.nix-profile/etc/profile.d/nix.sh; fi # added by Nix installer

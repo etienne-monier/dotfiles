@@ -1,0 +1,111 @@
+{
+  "layer": "top",
+  "position": "bottom",
+  "height": 42,
+  "spacing": 4,
+  "margin-top": 0,
+  "margin-bottom": 6,
+  "margin-left": 8,
+  "margin-right": 8,
+  "modules-left": [
+    "niri/workspaces"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "custom/cpu",
+    "disk",
+    "pulseaudio",
+    "memory",
+    "temperature",
+    "battery",
+    "custom/keyboard-layout",
+    "custom/power",
+    "tray"
+  ],
+  "niri/workspaces": {
+    "all-outputs": false,
+    "sort-by-coordinates": true,
+    "format": "{index}",
+    "enable-bar-scroll": false,
+    "format-icons": {
+      "urgent": "!",
+      "default": ""
+    }
+  },
+  "clock": {
+    "interval": 1,
+    "locale": "fr_FR.UTF-8",
+    "format": "󰥔  {:%Y-%m-%d %H:%M:%S}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+  "custom/cpu": {
+    "exec": "$HOME/.config/waybar/cpu-gauges.sh",
+    "return-type": "json",
+    "interval": 2,
+    "escape": false,
+    "format": "󰻠 {}",
+    "tooltip": true
+  },
+  "disk": {
+    "interval": 25,
+    "path": "/",
+    "format": "󰋊  {percentage_used}%",
+    "format-alt": "󰋊  {used} / {total}"
+  },
+  "pulseaudio": {
+    "format": "󰕾  {volume}%",
+    "format-muted": "󰖁  muted",
+    "format-icons": {
+      "default": ["", "", ""]
+    },
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-scroll-up": "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+  },
+  "memory": {
+    "interval": 2,
+    "format": "󰍛  {percentage}%",
+    "format-alt": "󰍛  {used:0.1f}G / {total:0.1f}G"
+  },
+  "temperature": {
+    "interval": 10,
+    "thermal-zone": 0,
+    "warning-threshold": 60,
+    "format": "󰔏  {temperatureC}°C",
+    "format-warning": "󰔏  {temperatureC}°C"
+  },
+  "battery": {
+    "bat": "BAT0",
+    "adapter": "ADP1",
+    "full-at": 98,
+    "states": {
+      "warning": 20,
+      "critical": 10
+    },
+    "format": "{icon}  {capacity}%",
+    "format-charging": "󰂄  {capacity}%",
+    "format-full": "󰁹  {capacity}%",
+    "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+  },
+  "custom/keyboard-layout": {
+    "exec": "$HOME/.config/waybar/keyboard-layout.sh",
+    "return-type": "json",
+    "interval": 1,
+    "format": "󰌌  {}",
+    "on-click": "niri msg action switch-layout next",
+    "tooltip": true
+  },
+  "custom/power": {
+    "format": "{}",
+    "exec": "$HOME/.config/waybar/power-menu.sh",
+    "interval": "once",
+    "on-click": "$HOME/.config/waybar/power-menu.sh --menu",
+    "tooltip": false
+  },
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  }
+}

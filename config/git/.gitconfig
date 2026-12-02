@@ -11,7 +11,14 @@
 
 [alias]
     lg = log --branches --remotes --tags --graph --oneline --decorate
-    stl = stash list --pretty=format:"%C(red)%h%C(reset) - %C(dim yellow)(%C(bold magenta)%gd%C(dim yellow))%C(reset) %<(70,trunc)%s %C(green)(%cr) %C(bold blue)<%an>%C(reset)"
+    stl = stash list --pretty=format:'%C(red)%h%C(reset) - %C(dim yellow)(%C(bold magenta)%gd%C(dim yellow))%C(reset) %<(70,trunc)%s %C(green)(%cr) %C(bold blue)<%an>%C(reset)'
+    stj = "!git stash list --format='%gd' | python3 -c 'import json,subprocess,sys; result=[{\"stash\":ref.strip(),\"files\":[{\"status\":p[0],\"path\":p[1]} for p in [line.split(\"\\t\",1) for line in subprocess.run([\"git\",\"stash\",\"show\",\"--name-status\",\"--format=\",\"--no-renames\",ref.strip()],capture_output=True,text=True,check=True).stdout.splitlines()] if len(p)==2]} for ref in sys.stdin if ref.strip()]; print(json.dumps(result,ensure_ascii=False,indent=2))'"
 
 [init]
 	defaultBranch = main
+
+[filter "lfs"]
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
